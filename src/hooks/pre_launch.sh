@@ -21,3 +21,10 @@ if [ -n "$bfl_src" ] && [ -n "$bfl_root" ] && compgen -G "$bfl_src/.blockflow/*.
         || echo "[pre_launch] warning: could not copy the BlockFlow labels"
 fi
 unset bfl_src bfl_root bfl_dest
+
+# Re-download CIVITAI_LORAS with unique filenames based on model title
+if [ -f "${TEMPLATE_DIR:-}/src/hooks/civitai_unique_names.sh" ]; then
+    # shellcheck disable=SC1091
+    source "${TEMPLATE_DIR}/src/hooks/civitai_unique_names.sh"
+    civitai_unique_loras || echo "[pre_launch] unique LoRA download step finished with warnings"
+fi
