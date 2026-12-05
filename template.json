@@ -48,7 +48,9 @@
     },
     "download_eros_max_hybrid": {
       "default": false,
-      "folders": [],
+      "folders": [
+        "MiniMax H3"
+      ],
       "extra_models": [
         "minimax_h3_video_vae_fp16.safetensors",
         "minimax_h3_audio_vae_fp32.safetensors",
@@ -59,7 +61,9 @@
     },
     "download_eros_max_orthfix": {
       "default": false,
-      "folders": [],
+      "folders": [
+        "MiniMax H3"
+      ],
       "extra_models": [
         "minimax_h3_video_vae_fp16.safetensors",
         "minimax_h3_audio_vae_fp32.safetensors",
