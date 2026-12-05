@@ -1,0 +1,57 @@
+{
+  "id": "eros-max-2pass-i2v",
+  "revision": 0,
+  "last_node_id": 20,
+  "last_link_id": 30,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [50, 50],
+      "size": [400, 90],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1]}],
+      "widgets_values": ["10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_activation_learned_HQ.safetensors", "default"],
+      "properties": {"Node name for S&R": "UNETLoader"}
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [50, 160],
+      "size": [400, 90],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2]}],
+      "widgets_values": ["qwen3vl_32b_minimax_h3_int8_convrot.safetensors", "minimax", "default"],
+      "properties": {"Node name for S&R": "CLIPLoader"}
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [50, 270],
+      "size": [400, 70],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [3]}],
+      "widgets_values": ["minimax_h3_video_vae_fp16.safetensors"],
+      "properties": {"Node name for S&R": "VAELoader"}
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [50, 360],
+      "size": [400, 70],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [4]}],
+      "widgets_values": ["minimax_h3_audio_vae_fp32.safetensors"],
+      "properties": {"Node name for S&R": "VAELoader"}
+    },
+    {
+      "id": 5,
+      "type": "Note",
+      "pos": [500, 50],
+      "size": [400, 200],
+      "widgets_values": ["## Eros Max 2-Pass I2V Starter\n\nThis is a minimal starter graph for the baked-turbo Orthfix checkpoint.\n\nRecommended next steps:\n1. Add MiniMaxH3ImageToVideo node\n2. First pass: lower resolution (e.g. 0.5 MP)\n3. Latent upscale with minimax_h3_latent_upscaler_3d_conv_v1_fp16\n4. Second pass refine\n\nSampler: LCM or Simple, 8 steps, sigma shift ~12/3\nLoad the Orthfix checkpoint above."],
+      "properties": {}
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
