@@ -130,5 +130,15 @@
  "qwen3.5_9b_w4a8_gptq.safetensors": {
   "url": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
   "subdir": "text_encoders"
+ },
+ "10Eros_Max_8stepTurbo_v1.0_hybrid_activation_learned_HQ.safetensors": {
+  "url": "https://huggingface.co/LokkenJP/TenEros_Max_optimized_learned/resolve/main/ErosMax_v1_hybrid/10Eros_Max_8stepTurbo_v1.0_hybrid_activation_learned_HQ.safetensors",
+  "subdir": "diffusion_models",
+  "min_size_mb": 17000
+ },
+ "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_activation_learned_HQ.safetensors": {
+  "url": "https://huggingface.co/LokkenJP/TenEros_Max_optimized_learned/resolve/main/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_activation_learned_HQ.safetensors",
+  "subdir": "diffusion_models",
+  "min_size_mb": 17000
  }
 }
